@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Meridian Ledger — Thursday 3 December 2026</title>
+<style>
+  /* palette: warm paper, near-black ink, one red accent reserved for the date check */
+  html, body { margin: 0; padding: 0; background: #e8e4da; }
+  * { box-sizing: border-box; }
+  #sheet {
+    position: relative; width: 1024px; height: 1024px; overflow: hidden;
+    background: #f6f2e8; color: #211d18;
+    font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif;
+    padding: 18px 20px 14px;
+  }
+  .rule { border: 0; border-top: 2px solid #211d18; margin: 0; }
+  .rule-thin { border-top: 1px solid #211d18; }
+
+  /* masthead */
+  #mast { text-align: center; padding: 2px 0 6px; }
+  #paper-name { font-size: 15px; letter-spacing: 5px; font-weight: 700; text-transform: uppercase; }
+  #day-stamp {
+    font-family: Georgia, "Liberation Serif", serif;
+    font-size: 40px; font-weight: 700; letter-spacing: 1px; line-height: 1.05;
+    margin: 3px 0 2px;
+  }
+  #tagline { font-size: 10.5px; color: #4a443c; font-style: italic; }
+
+  /* stat strip */
+  #strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; padding: 7px 0; }
+  .stat { text-align: center; border-left: 1px solid #b5ad9e; padding-left: 6px; }
+  .stat:first-child { border-left: 0; padding-left: 0; }
+  .stat b { display: block; font-size: 17px; line-height: 1.1; color: #173a5e; }
+  .stat span { display: block; font-size: 8.5px; color: #4a443c; line-height: 1.15; margin-top: 1px; }
+
+  /* lead stories */
+  #leads { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; padding: 8px 0; }
+  .lead h2 { font-size: 13.5px; line-height: 1.2; margin: 4px 0 3px; font-family: Georgia, "Liberation Serif", serif; }
+  .lead p { font-size: 9.5px; line-height: 1.32; margin: 0; color: #2c2822; }
+  .lead .src { display: block; font-size: 8px; color: #6b6355; margin-top: 2px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .lead svg { display: block; width: 100%; height: 118px; background: #e3ddd0; border: 1px solid #211d18; }
+
+  /* regional briefs */
+  #briefs { column-count: 2; column-gap: 18px; column-rule: 1px solid #b5ad9e; padding: 7px 0; }
+  .brief { font-size: 10px; line-height: 1.3; margin: 0 0 3.5px; break-inside: avoid; }
+  .brief .tag {
+    display: inline-block; background: #173a5e; color: #f6f2e8; font-size: 7.5px;
+    padding: 0.5px 4px; margin-right: 4px; border-radius: 2px; vertical-align: 1px;
+    text-transform: uppercase; letter-spacing: 0.4px;
+  }
+  .brief .m { color: #6b6355; font-size: 8.5px; }
+
+  /* timeline */
+  #tl-wrap { padding: 7px 0 5px; }
+  #timeline { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; }
+  .tl-item { border-top: 3px solid #173a5e; padding-top: 3px; font-size: 9px; line-height: 1.25; }
+  .tl-item b { display: block; color: #173a5e; font-size: 10px; }
+
+  /* in brief + date check side by side */
+  #bottom { display: grid; grid-template-columns: 1.45fr 1fr; gap: 14px; padding: 6px 0 0; }
+  #inbrief { font-size: 9.5px; line-height: 1.35; }
+  #inbrief div { margin-bottom: 3px; padding-left: 8px; text-indent: -8px; }
+  #inbrief .m { color: #6b6355; font-size: 8px; }
+
+  #datecheck {
+    border: 2px solid #a32c22; background: #f9ece8; padding: 6px 8px;
+    font-size: 9.5px; line-height: 1.32; color: #3a332e;
+  }
+  #datecheck h3 {
+    margin: 0 0 3px; font-size: 11px; text-transform: uppercase;
+    letter-spacing: 1px; color: #a32c22;
+  }
+  #datecheck div { margin-bottom: 2.5px; padding-left: 9px; text-indent: -9px; }
+  #datecheck .m { color: #7d6f68; font-size: 8.3px; }
+
+  #footer { position: absolute; left: 20px; right: 20px; bottom: 12px; }
+  #footer p { margin: 3px 0 0; font-size: 7.8px; color: #6b6355; text-align: center; }
+
+  h4.sec {
+    margin: 0; font-size: 11px; text-transform: uppercase; letter-spacing: 1.6px;
+    border-bottom: 1px solid #211d18; padding-bottom: 2px; margin-bottom: 4px;
+  }
+</style>
+</head>
+<body>
+<div id="sheet">
+
+  <div id="mast">
+    <div id="paper-name">The Meridian Ledger · World Edition</div>
+    <div id="day-stamp">THURSDAY 3 DECEMBER 2026</div>
+    <div id="tagline">Everything the world reported today, UTC — one front page, no reruns from yesterday</div>
+  </div>
+  <hr class="rule">
+
+  <!-- STAT STRIP -->
+  <div id="strip">
+    <div class="stat"><b>+3.17%</b><span>KOSPI 5,518.17, sixth straight gain</span></div>
+    <div class="stat"><b>¥300bn</b><span>Japan seabed rare-earth push</span></div>
+    <div class="stat"><b>800,000</b><span>Ford SUVs recalled over CO risk</span></div>
+    <div class="stat"><b>$8.7bn</b><span>BHP copper mine OK'd, Argentina</span></div>
+    <div class="stat"><b>450,000</b><span>Women's WC 2027 tickets, hour one</span></div>
+    <div class="stat"><b>4 hurt</b><span>Houthi missile debris hits Riyadh</span></div>
+  </div>
+  <hr class="rule rule-thin">
+
+  <!-- LEAD STORIES -->
+  <div id="leads">
+    <div class="lead">
+      <svg viewBox="0 0 200 118" role="img" aria-label="senate hearing sketch">
+        <rect x="8" y="86" width="184" height="10" fill="#173a5e"/>
+        <rect x="14" y="60" width="26" height="26" fill="#f6f2e8" stroke="#173a5e" stroke-width="2"/>
+        <rect x="46" y="60" width="26" height="26" fill="#f6f2e8" stroke="#173a5e" stroke-width="2"/>
+        <rect x="78" y="60" width="26" height="26" fill="#f6f2e8" stroke="#173a5e" stroke-width="2"/>
+        <rect x="110" y="60" width="26" height="26" fill="#f6f2e8" stroke="#173a5e" stroke-width="2"/>
+        <rect x="142" y="60" width="26" height="26" fill="#f6f2e8" stroke="#173a5e" stroke-width="2"/>
+        <rect x="150" y="24" width="46" height="30" fill="#211d18" rx="3"/>
+        <text x="173" y="44" font-size="13" fill="#e8c458" text-anchor="middle" font-family="monospace">AI</text>
+        <line x1="20" y1="10" x2="150" y2="30" stroke="#a32c22" stroke-width="1.5"/>
+        <circle cx="16" cy="9" r="3" fill="#a32c22"/>
+      </svg>
+      <h2>Nvidia chief faces Senate over chip sales</h2>
+      <p>Jensen Huang testifies before the Senate banking committee today as Congress presses Nvidia on accounting for its China chip sales; Politico reports the whole chip industry is now paying for the widening affair.</p>
+      <span class="src">CBS News · Politico</span>
+    </div>
+    <div class="lead">
+      <svg viewBox="0 0 200 118" role="img" aria-label="city strike sketch">
+        <rect x="10" y="70" width="24" height="38" fill="#8b8578"/>
+        <rect x="40" y="55" width="20" height="53" fill="#6e6a60"/>
+        <rect x="66" y="78" width="30" height="30" fill="#a49e90"/>
+        <rect x="102" y="62" width="22" height="46" fill="#6e6a60"/>
+        <rect x="130" y="80" width="26" height="28" fill="#8b8578"/>
+        <rect x="160" y="70" width="18" height="38" fill="#a49e90"/>
+        <line x1="30" y1="8" x2="80" y2="60" stroke="#a32c22" stroke-width="3"/>
+        <polygon points="80,60 74,50 84,52" fill="#a32c22"/>
+        <circle cx="86" cy="66" r="14" fill="#c9beac" opacity="0.85"/>
+        <circle cx="94" cy="60" r="9" fill="#d8cdbb" opacity="0.7"/>
+      </svg>
+      <h2>Missile hits central Kyiv</h2>
+      <p>A missile struck the centre of Ukraine's capital early today, footage published by Al Jazeera shows; the city's third district has been hit while rescuers reach the impact zone. No casualty toll was given in the first reports.</p>
+      <span class="src">Al Jazeera</span>
+    </div>
+    <div class="lead">
+      <svg viewBox="0 0 200 118" role="img" aria-label="visit sketch">
+        <path d="M40 96 L40 30 Q40 22 50 22 L95 22 Q103 22 103 30 L103 96" fill="#c8402f" opacity="0.9"/>
+        <path d="M110 96 L110 34 Q110 26 118 26 L152 26 Q160 26 160 34 L160 96" fill="#173a5e" opacity="0.9"/>
+        <circle cx="77" cy="52" r="11" fill="#f2e3c8"/>
+        <path d="M66 92 Q77 78 88 92" fill="#f2e3c8"/>
+        <circle cx="135" cy="50" r="10" fill="#f2e3c8"/>
+        <path d="M125 92 Q135 80 145 92" fill="#f2e3c8"/>
+        <rect x="95" y="70" width="22" height="8" rx="4" fill="#e8c458"/>
+      </svg>
+      <h2>Kim ends first China state visit</h2>
+      <p>Kim Jong-un left Beijing today after his first state visit to China, where he pledged the "most special" ties with Xi Jinping; Pyongyang's leader heads home with sanctions diplomacy resumed.</p>
+      <span class="src">Yonhap</span>
+    </div>
+  </div>
+  <hr class="rule rule-thin">
+
+  <!-- REGIONAL BRIEFS -->
+  <div id="briefs-wrap">
+    <h4 class="sec">The Day by Region</h4>
+    <div id="briefs">
+      <p class="brief"><span class="tag">Korea</span> KOSPI closes +169.41 points (+3.17%) at 5,518.17, a sixth straight gain and a one-month high as foreign money chases tech. <span class="m">Yonhap</span></p>
+      <p class="brief"><span class="tag">Korea</span> Supreme Court upholds former first lady Kim Keon-hee's five-year prison term in the gifts-for-favours bribery case. <span class="m">Yonhap</span></p>
+      <p class="brief"><span class="tag">Japan</span> Tokyo plans ~¥300bn over five years from FY2027 to mine rare-earth mud off Minamitorishima, buying dedicated ships and a port. <span class="m">Kyodo</span></p>
+      <p class="brief"><span class="tag">Japan</span> Counterstrike missiles will be deployed to Hokkaido from December 11, the government says. <span class="m">Kyodo</span></p>
+      <p class="brief"><span class="tag">Cambodia</span> Washington discloses Phnom Penh seized three ships carrying North Korean cargo in breach of UN sanctions. <span class="m">Kyodo</span></p>
+      <p class="brief"><span class="tag">Bangladesh</span> Sheikh Hasina's side says her return home is "inevitable" and could land any day from December 16. <span class="m">Al Jazeera</span></p>
+      <p class="brief"><span class="tag">Saudi/Yemen</span> Debris from an intercepted Houthi cruise missile struck a Riyadh office tower, injuring four; coalition raids hit Sanaa airport's edge and Taiz. <span class="m">Al Jazeera</span></p>
+      <p class="brief"><span class="tag">Horn of Africa</span> UN warns famine signs are "flashing red" in Sudan, Somalia and South Sudan and appeals for urgent funds. <span class="m">Al Jazeera</span></p>
+      <p class="brief"><span class="tag">Australia</span> First summer heatwave sweeps every mainland state, with tops above 40°C in WA, SA, NT, QLD and NSW; emergency services on alert. <span class="m">The Guardian</span></p>
+      <p class="brief"><span class="tag">Australia</span> Victoria's new premier Jess Wilson unveils cabinet after a record 71 lower-house seats in Saturday's state election. <span class="m">The Guardian</span></p>
+      <p class="brief"><span class="tag">Italy</span> Deputy PM Salvini tells a League youth rally that Islam is the country's "number one problem", framing next year's election. <span class="m">Al Jazeera</span></p>
+      <p class="brief"><span class="tag">Israel</span> Bennett rejects an Eisenkot government backed by Arab-led parties — then six MPs defect from Bennett's party into talks with Eisenkot. <span class="m">Al Jazeera</span></p>
+      <p class="brief"><span class="tag">UK</span> BBC orders an independent review of its Israel–Palestine coverage. <span class="m">Al Jazeera</span></p>
+      <p class="brief"><span class="tag">US</span> Ford recalls up to 800,000 Bronco and Escape SUVs over carbon-monoxide leaks tied to two deaths. <span class="m">Reuters</span></p>
+      <p class="brief"><span class="tag">US</span> Senate Democrats move to curb funding for the war against Iran ahead of any authorisation vote. <span class="m">The New York Times</span></p>
+      <p class="brief"><span class="tag">US</span> Appeals court lets the Fort Hood shooter's firing-squad execution go ahead on Saturday; an emergency plea reaches the Supreme Court. <span class="m">The Washington Post</span></p>
+      <p class="brief"><span class="tag">Argentina</span> BHP and Lundin green-light an $8.7bn copper mine, first output targeted for 2030 despite higher costs. <span class="m">Reuters</span></p>
+      <p class="brief"><span class="tag">Chile</span> Fourteen French athletes fined a total $50,000 and banned from the Atacama "giant" geoglyph zone for trespassing. <span class="m">Reuters</span></p>
+      <p class="brief"><span class="tag">Mexico</span> Pacific storms flood Baja California; hundreds evacuate as deadly water hits the peninsula. <span class="m">Euronews</span></p>
+      <p class="brief"><span class="tag">Brazil</span> Billionaire wealth up 55.5% this year, the fastest run on record. <span class="m">Valor Econômico</span></p>
+      <p class="brief"><span class="tag">Brazil</span> Final-round chaos: Internacional drop to Serie B and Botafogo fall for the fourth time in their history. <span class="m">Agência Brasil</span></p>
+    </div>
+  </div>
+  <hr class="rule rule-thin">
+
+  <!-- UTC TIMELINE -->
+  <div id="tl-wrap">
+    <h4 class="sec">Clock of the Day (UTC)</h4>
+    <div id="timeline">
+      <div class="tl-item"><b>00:12</b>Brazil's big-tech bill report narrows the state's oversight reach. <span class="m">AgBr</span></div>
+      <div class="tl-item"><b>01:44</b>Ford recall over CO leaks lands, 2 deaths cited. <span class="m">Reuters</span></div>
+      <div class="tl-item"><b>02:00</b>Missile strikes central Kyiv. <span class="m">AJ</span></div>
+      <div class="tl-item"><b>04:58</b>Victoria's new cabinet sworn in, record 71 seats. <span class="m">Guardian</span></div>
+      <div class="tl-item"><b>06:31</b>Fort Hood execution date allowed to stand. <span class="m">WaPo</span></div>
+      <div class="tl-item"><b>07:31</b>KOSPI sixth straight win; Kim leaves Beijing. <span class="m">Yonhap</span></div>
+      <div class="tl-item"><b>07:44</b>Tech giants' post-quantum encryption letter. <span class="m">AJ</span></div>
+      <div class="tl-item"><b>~08:00</b>Tokyo's ¥300bn rare-earth seabed plan lands. <span class="m">Kyodo</span></div>
+    </div>
+  </div>
+  <hr class="rule rule-thin">
+
+  <!-- IN BRIEF + DATE CHECK -->
+  <div id="bottom">
+    <div id="inbrief-wrap">
+      <h4 class="sec">Also Today, With Sources</h4>
+      <div id="inbrief">
+        <div>› Eight tech giants — Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle — jointly urge a fast shift to post-quantum encryption after an NSA warning. <span class="m">Al Jazeera</span></div>
+        <div>› 2027 Women's World Cup ticket sales open: 450,000 sold in the first hour from 94 countries. <span class="m">Kyodo</span></div>
+        <div>› La Liga: Yamal shines as Barcelona beat Atlético 2-1; Real Madrid thrash Real Sociedad 4-0; Barça lead by six points. <span class="m">Al Jazeera</span></div>
+        <div>› Suns send Jalen Green to the Pelicans for Dejounte Murray plus picks, say sources. <span class="m">ESPN</span></div>
+        <div>› Shorthanded 76ers, missing five regulars, blow out Denver despite Jamal Murray's 39. <span class="m">ESPN</span></div>
+        <div>› Kentucky erases a 15-point hole to upset No. 2 seed Virginia 76-73. <span class="m">ESPN</span></div>
+        <div>› Buffett family foundation faces an $8bn-a-year giving deadline — "a wonderful challenge". <span class="m">Financial Times</span></div>
+        <div>› Illinois lawmakers unveil a Chicago Bears stadium bill; public funding still contested. <span class="m">Crain's Chicago</span></div>
+        <div>› Rebeca Andrade takes a record fifth Brazil Olympic Award. <span class="m">Agência Brasil</span></div>
+        <div>› Suspected meteor explodes over Oregon before dawn; dashcam clips flood social media. <span class="m">KATU</span></div>
+      </div>
+    </div>
+    <div id="datecheck">
+      <h3>Date Check — Not On This Page</h3>
+      <p style="margin:0 0 4px; font-size:8.5px;">Big stories from <b>2 December 2026</b> or earlier, deliberately left out to keep this front page strictly today's news:</p>
+      <div id="dc-list">
+        <div>› UN General Assembly urges an end to Israel's "unlawful presence" in Palestine. <span class="m">AJ, Dec 2</span></div>
+        <div>› Thai appeals court acquits Thaksin of royal defamation. <span class="m">AJ, Dec 2</span></div>
+        <div>› Kim Jong-un arrives in Beijing to open his first state visit. <span class="m">AJ, Dec 2</span></div>
+        <div>› Russian strike on a Kharkiv bus stop kills at least 6. <span class="m">AJ, Dec 2</span></div>
+        <div>› MLB lockout formally begins; union blames the cap fight. <span class="m">CBS, Dec 2</span></div>
+        <div>› Salesforce slides ~10% after weak guidance. <span class="m">CNBC, Dec 2</span></div>
+        <div>› Supreme Court hears AR-15 ban arguments, justices split. <span class="m">BBC, Dec 2</span></div>
+        <div>› Southern California storms kill one, force thousands out. <span class="m">LAT, Dec 2</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="footer">
+    <hr class="rule rule-thin">
+    <p>Sources: Al Jazeera · Kyodo News · Yonhap · The Guardian · Reuters · CBS News · Politico · The New York Times · The Washington Post · Financial Times · Euronews · Agência Brasil · Valor Econômico · ESPN · Crain's Chicago · KATU — every item above was first reported on 3 December 2026 (UTC); drawn as an original newsprint layout, no photographs.</p>
+  </div>
+
+  <pre id="audit" style="display:none">{}</pre>
+  <script>
+    // layout audit: report text elements that escape their container and
+    // sibling leaf blocks that overlap; build.sh fails on any non-empty list.
+    (function () {
+      var overflow = [], overlaps = [];
+      var EPS = 0.6;
+      var sheet = document.getElementById('sheet');
+      var SR = sheet.getBoundingClientRect();
+      var all = sheet.querySelectorAll('div, p, h2, h3, h4, span, b, svg');
+      for (var i = 0; i < all.length; i++) {
+        var el = all[i];
+        var r = el.getBoundingClientRect();
+        if (r.width === 0 && r.height === 0) continue;
+        if (el.parentElement && el.parentElement !== sheet) {
+          var pr = el.parentElement.getBoundingClientRect();
+          if (r.right > pr.right + EPS || r.bottom > pr.bottom + EPS ||
+              r.left < pr.left - EPS || r.top < pr.top - EPS) {
+            overflow.push(el.id || el.className + ':' + (el.textContent || '').slice(0, 24));
+          }
+        }
+        if (r.bottom > SR.bottom + EPS || r.right > SR.right + EPS) {
+          overflow.push('sheet:' + (el.id || el.className));
+        }
+      }
+      // sibling overlap: only among elements that both carry direct text
+      var parents = sheet.querySelectorAll('div, p');
+      for (var p = 0; p < parents.length; p++) {
+        var kids = [];
+        for (var c = 0; c < parents[p].children.length; c++) {
+          var k = parents[p].children[c];
+          // only block-level leaves: a wrapped inline span's rect unions all its
+          // line boxes and would collide with everything on those lines
+          if (k.children.length === 0 && (k.textContent || '').trim() &&
+              getComputedStyle(k).display === 'block') kids.push(k);
+        }
+        for (var a = 0; a < kids.length; a++) {
+          for (var b = a + 1; b < kids.length; b++) {
+            var ra = kids[a].getBoundingClientRect(), rb = kids[b].getBoundingClientRect();
+            var ix = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left);
+            var iy = Math.min(ra.bottom, rb.bottom) - Math.max(ra.top, rb.top);
+            if (ix > EPS && iy > EPS) {
+              overlaps.push((kids[a].textContent || '').slice(0, 16) + '//' + (kids[b].textContent || '').slice(0, 16));
+            }
+          }
+        }
+      }
+      document.getElementById('audit').textContent =
+        JSON.stringify({ overflow: overflow, overlaps: overlaps });
+    })();
+  </script>
+</div>
+</body>
+</html>
